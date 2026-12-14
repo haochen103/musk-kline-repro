@@ -1,12 +1,12 @@
 {
-  "name": "xiaoke-motion-repro",
+  "name": "musk-kline-repro",
   "version": "1.0.0",
   "private": true,
-  "description": "Hand-drawn screen-recording style motion piece rebuilt with Remotion",
+  "description": "Financial-terminal style vertical motion piece rebuilt with Remotion",
   "scripts": {
     "dev": "remotion studio src/index.ts",
-    "render": "remotion render src/index.ts XiaokeEditor out/video.mp4",
-    "still": "remotion still src/index.ts XiaokeEditor out/still.png",
+    "render": "remotion render src/index.ts MuskKline out/video.mp4",
+    "still": "remotion still src/index.ts MuskKline out/still.png",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

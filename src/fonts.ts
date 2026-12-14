@@ -1,35 +1,19 @@
 import {staticFile} from 'remotion';
 
-/**
- * Remotion 需要在首帧前完成字体加载，否则渲染出来的是回退字体。
- * 在组件顶层调用 loadFonts(delayRender, continueRender) 即可。
- */
-let started = false;
+let loaded = false;
 
-export const loadFonts = (
-  delayRender: (label: string) => number,
-  continueRender: (handle: number) => void,
-) => {
-  if (started || typeof document === 'undefined') return;
-  started = true;
-  const handle = delayRender('motionface-fonts');
-  const specs = [
-    {family: 'LXGW Marker Gothic', url: staticFile('fonts/LXGWMarkerGothic-Regular.ttf')},
-    {family: 'Kalam', url: staticFile('fonts/Kalam-Regular.ttf')},
-  ];
-  Promise.all(
-    specs.map(
-      ({family, url}) =>
-        new Promise<void>((resolve) => {
-          const face = new FontFace(family, `url(${url})`);
-          face
-            .load()
-            .then((loaded) => {
-              (document.fonts as FontFaceSet & {add: (face: FontFace) => void}).add(loaded);
-              resolve();
-            })
-            .catch(() => resolve());
-        }),
-    ),
-  ).then(() => continueRender(handle));
+export const loadFonts = async () => {
+  if (typeof document === 'undefined' || loaded) return;
+  loaded = true;
+  const faces = [
+    ['Noto SC', 400, 'fonts/noto-sc-regular.otf'],
+    ['Noto SC', 500, 'fonts/noto-sc-medium.otf'],
+    ['Noto SC', 700, 'fonts/noto-sc-bold.otf'],
+  ] as const;
+  await Promise.all(faces.map(async ([family, weight, path]) => {
+    const font = new FontFace(family, `url("${staticFile(path)}")`, {weight: String(weight) as any});
+    const f = await font.load();
+    (document.fonts as any).add(f);
+  }));
+  await (document.fonts as any).ready;
 };

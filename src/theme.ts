@@ -1,33 +1,31 @@
-export const W = 1280;
-export const H = 720;
+export const W = 1080;
+export const H = 1920;
 export const FPS = 30;
-export const DURATION = 900; // 30s
+export const DUR = 142;
 
 export const C = {
-  paper: '#FAF7EF',
-  paperDeep: '#F3EEE1',
-  card: '#FDF8EA',
-  cardAlt: '#FBF4E4',
-  ink: '#2A2622',
-  inkSoft: '#6B6459',
-  inkFaint: '#B9B1A2',
-  red: '#E2412F',
-  redDeep: '#B92E1F',
-  yellow: '#F5C33B',
-  yellowLite: '#FFE9A3',
-  teal: '#2BA69B',
-  tealLite: '#BFE3DD',
-  pink: '#FF5F7E',
-  pinkLite: '#FFD9E1',
-  purple: '#A99BE8',
-  purpleLite: '#DCD5F5',
-  navy: '#232946',
-  navyLite: '#39406B',
-  white: '#FFFDF7',
+  bg: '#0A0B0F',
+  panel: '#101116',
+  line: '#23252E',
+  lineSoft: '#1A1C23',
+  text: '#F5F5F6',
+  sub: '#8C909B',
+  dim: '#5B5F6B',
+  gold: '#E8B44A',
+  goldLite: '#F7D98B',
+  up: '#F5352C',
+  upSoft: '#F5352C33',
+  down: '#12C48B',
+  downSoft: '#12C48B33',
+  blue: '#3D7BF0',
+  yellow: '#E8B44A',
+  tagBg: '#F5352C',
+  tabBg: '#171920',
+  tabActive: '#C79A3E',
+  avatar: '#E8382E',
 };
 
 export const FONT = {
-  ui: '"LXGW Marker Gothic", "Microsoft YaHei", sans-serif',
-  hand: 'Kalam, "LXGW Marker Gothic", cursive',
-  heavy: '"Microsoft YaHei", "LXGW Marker Gothic", sans-serif',
+  ui: '"Noto SC", sans-serif',
+  num: '"Noto SC", sans-serif',
 };
