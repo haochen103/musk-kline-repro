@@ -1,0 +1,23 @@
+{
+  "name": "xiaoke-motion-repro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hand-drawn screen-recording style motion piece rebuilt with Remotion",
+  "scripts": {
+    "dev": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts XiaokeEditor out/video.mp4",
+    "still": "remotion still src/index.ts XiaokeEditor out/still.png",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.550",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.550"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3"
+  }
+}
